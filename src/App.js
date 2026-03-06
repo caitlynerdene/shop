@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import FilterableProductTable from "./components/FilterableProductTable";
+import AddProductForm from "./components/AddProductForm";
+import { useState } from "react";
+const initialDatabase = JSON.parse(localStorage.getItem("database")) || [];
+const App = () => {
+  const [checked, setChecked] = useState(false);
+  const [search, setSearch] = useState("");
+  const [products, setProducts] = useState(initialDatabase);
 
-function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        gap: "30px",
+        padding: "50px",
+        backgroundColor: "#fcf8f9",
+        height: "100vh",
+        fontFamily: "'Segoe UI', Roboto, Helvetica, sans-serif",
+        color: "#444",
+      }}
+    >
+      <AddProductForm setProducts={setProducts} />
+
+      <FilterableProductTable
+        data={products}
+        checked={checked}
+        setChecked={setChecked}
+        search={search}
+        setSearch={setSearch}
+        setProducts={setProducts}
+      />
     </div>
   );
-}
+};
 
 export default App;
